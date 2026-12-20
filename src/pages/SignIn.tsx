@@ -18,8 +18,8 @@ export const SignIn = () => {
 
   const handleSubmit = async (values: LoginValues) => {
     try {
-      const user = await loginMutation.mutateAsync(values);
-      dispatch(loginSuccess(user));
+      const { user, token } = await loginMutation.mutateAsync(values);
+      dispatch(loginSuccess({ user, token }));
       toast.success("Login successful! 🎉");
       navigate("/");
     } catch (error) {
@@ -85,12 +85,6 @@ export const SignIn = () => {
                   >
                     Sign up
                   </Link>
-                </div>
-
-                <div className="bg-gray-100 p-3 rounded-md text-sm text-gray-600 mt-4">
-                  <p className="font-semibold mb-1">Demo Credentials:</p>
-                  <p>Email: user@example.com</p>
-                  <p>Password: 123456</p>
                 </div>
               </Form>
             )}
