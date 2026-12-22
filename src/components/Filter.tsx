@@ -2,7 +2,6 @@ import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
 
 interface Filters {
   roomType: string;
@@ -10,28 +9,24 @@ interface Filters {
 }
 
 interface FilterCardProps {
+  types: string[];
+  roomType: string;
+  priceRange: [number, number];
+  maxPrice: number;
   onFilterChange: (filters: Filters) => void;
 }
 
-const Filters = ({ onFilterChange }: FilterCardProps) => {
-  const [roomType, setRoomType] = useState<string>("All");
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
-
+const FilterCard = ({
+  types,
+  roomType,
+  priceRange,
+  maxPrice,
+  onFilterChange,
+}: FilterCardProps) => {
   const handleReset = () => {
-    setRoomType("All");
-    setPriceRange([0, 500]);
-    onFilterChange({ roomType: "All", priceRange: [0, 500] });
+    onFilterChange({ roomType: "All", priceRange: [0, maxPrice] });
   };
 
-  const handleRoomTypeChange = (type: string) => {
-    setRoomType(type);
-    onFilterChange({ roomType: type, priceRange });
-  };
-
-  const handlePriceChange = (range: [number, number]) => {
-    setPriceRange(range);
-    onFilterChange({ roomType, priceRange: range });
-  };
   return (
     <Card className="p-6 space-y-2 md:w-64">
       <div className="flex items-center justify-between">
@@ -44,7 +39,7 @@ const Filters = ({ onFilterChange }: FilterCardProps) => {
       <div>
         <Label className="font-medium">Room Type</Label>
         <div className="flex flex-col gap-2 mt-2">
-          {["All", "Single", "Double", "Suite", "Deluxe"].map((type) => (
+          {types.map((type) => (
             <label
               key={type}
               className="flex text-sm font-semibold cursor-pointer w-fit items-center gap-2"
@@ -54,7 +49,9 @@ const Filters = ({ onFilterChange }: FilterCardProps) => {
                 name="roomType"
                 value={type}
                 checked={roomType === type}
-                onChange={() => handleRoomTypeChange(type)}
+                onChange={() =>
+                  onFilterChange({ roomType: type, priceRange })
+                }
               />
               {type}
             </label>
@@ -70,11 +67,14 @@ const Filters = ({ onFilterChange }: FilterCardProps) => {
           <Slider
             value={priceRange}
             onValueChange={(value) =>
-              handlePriceChange(value as [number, number])
+              onFilterChange({
+                roomType,
+                priceRange: value as [number, number],
+              })
             }
             min={0}
-            max={500}
-            step={10}
+            max={maxPrice}
+            step={5}
           />
           <div className="flex justify-between text-sm text-muted-foreground mt-2">
             <span>${priceRange[0]}</span>
@@ -86,4 +86,4 @@ const Filters = ({ onFilterChange }: FilterCardProps) => {
   );
 };
 
-export default Filters;
+export default FilterCard;

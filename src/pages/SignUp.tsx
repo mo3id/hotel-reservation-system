@@ -4,24 +4,28 @@ import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router-dom";
 import { FormInput } from "@/components/FormInput";
 import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { loginSuccess } from "@/store/slices/authSlice";
 import { useRegister } from "@/hooks/useRegister";
 import type { SignupValues } from "@/types/types";
 import { signupSchema } from "@/validations/schemas";
 
 export const SignUp = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const registerMutation = useRegister();
 
   const handleSubmit = async (values: SignupValues) => {
     try {
-      await registerMutation.mutateAsync({
+      const { user, token } = await registerMutation.mutateAsync({
         name: values.fullName,
         email: values.email,
         password: values.password,
       });
 
-      toast.success("Account created successfully! 🎉");
-      navigate("/auth/signin");
+      dispatch(loginSuccess({ user, token }));
+      toast.success("Account created successfully");
+      navigate("/");
     } catch (error) {
       const err =
         error instanceof Error ? error.message : "Something went wrong";

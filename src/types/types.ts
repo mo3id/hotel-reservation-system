@@ -1,10 +1,12 @@
-export interface BookingPayload {
-  userId: number;
-  roomId: number;
-  checkInDate: string;
-  checkOutDate: string;
-  totalPrice: number;
-  status: "pending" | "confirmed";
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
 }
 
 export interface LoginData {
@@ -22,6 +24,7 @@ export interface Room {
   id: number;
   roomNumber: number;
   title: string;
+  type: string;
   hotelName: string;
   pricePerNight: number;
   capacity: number;
@@ -31,14 +34,32 @@ export interface Room {
   description: string;
 }
 
+export interface RoomListResponse {
+  rooms: Room[];
+  totalCount: number;
+  totalPages: number;
+  page: number;
+  limit: number;
+  types: string[];
+  priceBounds: { min: number; max: number };
+}
+
 export interface Booking {
   id: number;
   userId: number;
   roomId: number;
   checkInDate: string;
   checkOutDate: string;
+  nights?: number;
   totalPrice: number;
   status: string;
+  room?: Room | null;
+}
+
+export interface BookingRequest {
+  roomId: number;
+  checkInDate: string;
+  checkOutDate: string;
 }
 
 export interface Filters {
@@ -56,15 +77,4 @@ export interface SignupValues {
   email: string;
   password: string;
   confirmPassword: string;
-}
-
-export interface BookingState {
-  bookings: Booking[];
-  loading: boolean;
-  error: string | null;
-}
-
-export interface FiltersState {
-  roomType: string;
-  priceRange: [number, number];
 }

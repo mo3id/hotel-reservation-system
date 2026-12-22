@@ -5,6 +5,7 @@ import Home from "@/pages/Home";
 import RoomDetails from "@/pages/RoomDetails";
 import { SignIn } from "@/pages/SignIn";
 import { SignUp } from "@/pages/SignUp";
+import NotFound from "@/pages/NotFound";
 import { createBrowserRouter } from "react-router-dom";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { GuestRoute } from "./GuestRoute";
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [{ path: "dashboard", element: <Dashboard /> }],
       },
+      { path: "*", element: <NotFound /> },
     ],
   },
   {
